@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Tactics — Interior Design Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Neue+Montreal:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1C1C1A;
+    --mocha: #5C4A3A;
+    --sand: #C4A882;
+    --dusty-rose: #C9A89A;
+    --sage: #8A9E8C;
+    --gold: #B8956A;
+    --light-sand: #E8DDD0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-follower {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: normal;
+    background: transparent;
+    transition: background 0.4s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250, 248, 244, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    border-bottom: 1px solid var(--light-sand);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 44px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    position: relative;
+    padding-bottom: 3px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .nav-cta:hover {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 80px;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 30%, rgba(184,149,106,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(138,158,140,0.12) 0%, transparent 50%),
+      linear-gradient(135deg, #1C1C1A 0%, #2A2520 50%, #1C1C1A 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B8956A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 9vw, 128px);
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--cream);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--sand); }
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.65);
+    max-width: 420px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 24px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover { background: var(--sand); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 16px 40px;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute;
+    right: 60px; bottom: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeIn 1s ease 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--gold);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--charcoal);
+    padding: 0 48px;
+    opacity: 0.85;
+  }
+  .marquee-dot { color: var(--charcoal); opacity: 0.4; }
+
+  /* ABOUT */
+  .about {
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+  .about-left { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--light-sand), var(--sand));
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 70%, rgba(92,74,58,0.3) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10 L90 50 L50 90 L10 50 Z' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .about-img-overlay {
+    position: absolute; bottom: -24px; right: -24px;
+    width: 60%; aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--sage), var(--mocha));
+    border: 4px solid var(--warm-white);
+    overflow: hidden;
+  }
+  .about-img-overlay::before {
+    content: '✦';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    color: rgba(255,255,255,0.15);
+  }
+  .about-badge {
+    position: absolute; top: 32px; left: -20px;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 20px 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  .about-badge strong { display: block; font-size: 28px; font-weight: 300; color: var(--gold); }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .about-title em { font-style: italic; color: var(--mocha); }
+  .about-text {
+    font-size: 15px; line-height: 1.85;
+    color: #4A4540; margin-bottom: 20px;
+  }
+  .about-stats {
+    display: flex; gap: 40px; margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--light-sand);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 0.12em; color: #7A7068; margin-top: 6px; }
+
+  /* SERVICES */
+  .services {
+    padding: 120px 60px;
+    background: var(--charcoal);
+  }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .services-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .services-title em { font-style: italic; color: var(--sand); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: #242220;
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+    cursor: none;
+  }
+  .service-card:hover { background: #2C2825; }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+  .service-icon {
+    font-size: 36px; margin-bottom: 24px;
+    display: block;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 13px; line-height: 1.8;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    padding: 140px 60px;
+  }
+  .portfolio-header { text-align: center; margin-bottom: 80px; }
+  .portfolio-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-top: 16px;
+  }
+  .portfolio-title em { font-style: italic; color: var(--mocha); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .portfolio-item {
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .portfolio-item:first-child { grid-row: span 2; }
+  .portfolio-img {
+    width: 100%;
+    aspect-ratio: auto;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .portfolio-item:first-child .portfolio-img { height: 100%; object-fit: cover; min-height: 600px; }
+  .portfolio-item:not(:first-child) .portfolio-img { aspect-ratio: 4/3; object-fit: cover; }
+
+  .p-img-1 {
+    background: linear-gradient(135deg, #C4A882, #8A7060);
+    min-height: 600px;
+    position: relative;
+  }
+  .p-img-2 { background: linear-gradient(135deg, #8A9E8C, #5C7060); height: 100%; min-height: 260px; }
+  .p-img-3 { background: linear-gradient(135deg, #C9A89A, #9A6858); height: 100%; min-height: 260px; }
+  .p-img-4 { grid-column: span 2; background: linear-gradient(135deg, #5C4A3A, #3A2E28); min-height: 340px; }
+
+  .p-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .p-placeholder-icon { font-size: 48px; opacity: 0.4; }
+  .p-placeholder-text { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,28,26,0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex; align-items: flex-end; padding: 36px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-item:hover .p-img-1,
+  .portfolio-item:hover .p-img-2,
+  .portfolio-item:hover .p-img-3,
+  .portfolio-item:hover .p-img-4 { transform: scale(1.04); }
+  .overlay-text { color: var(--cream); }
+  .overlay-cat { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .overlay-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; }
+
+  /* TEAM */
+  .team {
+    padding: 140px 60px;
+    background: var(--cream);
+  }
+  .team-header { text-align: center; margin-bottom: 80px; }
+  .team-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    margin-top: 16px;
+    line-height: 1.1;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .team-card { text-align: center; }
+  .team-photo {
+    width: 100%; aspect-ratio: 3/4;
+    position: relative; overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .team-photo-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .team-card:hover .team-photo-bg { transform: scale(1.05); }
+  .photo-1 {
+    background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--mocha) 60%, var(--charcoal) 100%);
+  }
+  .photo-2 {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--mocha) 60%, var(--charcoal) 100%);
+  }
+  .photo-frame {
+    position: absolute; inset: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 32px;
+  }
+  .photo-initial {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(255,255,255,0.25);
+    line-height: 1;
+    font-style: italic;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .team-role {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .team-bio {
+    font-size: 13px; line-height: 1.8;
+    color: #6A6058;
+  }
+  .team-social {
+    display: flex; gap: 12px; justify-content: center; margin-top: 20px;
+  }
+  .team-social a {
+    width: 36px; height: 36px;
+    border: 1px solid var(--light-sand);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 14px;
+    transition: all 0.3s ease;
+  }
+  .team-social a:hover { background: var(--charcoal); border-color: var(--charcoal); color: var(--cream); }
+
+  /* PROCESS */
+  .process {
+    padding: 140px 60px;
+    background: var(--warm-white);
+  }
+  .process-inner { max-width: 1100px; margin: 0 auto; }
+  .process-header { margin-bottom: 80px; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: calc(12.5%);
+    right: calc(12.5%);
+    height: 1px;
+    background: var(--light-sand);
+    z-index: 0;
+  }
+  .step { padding: 0 24px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--gold);
+    background: var(--warm-white);
+    margin-bottom: 28px;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .step-desc { font-size: 13px; line-height: 1.75; color: #6A6058; }
+
+  /* INSTAGRAM */
+  .instagram {
+    padding: 120px 60px;
+    background: var(--charcoal);
+    text-align: center;
+  }
+  .instagram-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .instagram-handle {
+    font-size: 13px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 60px;
+  }
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-bottom: 52px;
+  }
+  .insta-cell {
+    aspect-ratio: 1;
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .insta-bg-1 { background: linear-gradient(135deg, #C4A882, #8A6040); }
+  .insta-bg-2 { background: linear-gradient(135deg, #8A9E8C, #4A6050); }
+  .insta-bg-3 { background: linear-gradient(135deg, #C9A89A, #8A5848); }
+  .insta-bg-4 { background: linear-gradient(135deg, #5C4A3A, #2A2018); }
+  .insta-bg-5 { background: linear-gradient(135deg, #B8956A, #7A5A30); }
+  .insta-overlay {
+    position: absolute; inset: 0;
+    background: rgba(28,28,26,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s ease;
+    font-size: 24px; color: white;
+  }
+  .insta-cell:hover .insta-overlay { opacity: 1; }
+  .insta-link {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 40px;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+  .insta-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* CONTACT */
+  .contact {
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4.5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .contact-title em { font-style: italic; color: var(--mocha); }
+  .contact-text { font-size: 15px; line-height: 1.8; color: #5A5048; margin-bottom: 48px; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; flex-direction: column; gap: 4px; }
+  .contact-item-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+  .contact-item-val { font-size: 15px; color: var(--charcoal); }
+  .contact-form { display: flex; flex-direction: column; gap: 24px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #7A7068; }
+  .form-input, .form-select, .form-textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--light-sand);
+    padding: 12px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    cursor: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-textarea { resize: none; height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-submit {
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    padding: 18px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--charcoal); }
+
+  /* FOOTER */
+  footer {
+    background: #141412;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #2A2820;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,240,232,0.5); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 24px 24px; }
+    nav.scrolled { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .about, .contact { grid-template-columns: 1fr; gap: 60px; padding: 80px 24px; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .portfolio { padding: 80px 24px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child { grid-row: auto; }
+    .p-img-4 { grid-column: auto; }
+    .team { padding: 80px 24px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .process { padding: 80px 24px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .instagram { padding: 80px 24px; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+    .about-left { display: none; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Design <span>Tactics</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Interior Design Studio — Est. 2024</p>
+    <h1 class="hero-title">We Design<br><em>Spaces</em><br>that Speak</h1>
+    <p class="hero-desc">Transforming interiors into living art. Where thoughtful design meets purposeful elegance — crafted for how you truly live.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">View Our Work</a>
+      <a href="#contact" class="btn-outline">Start a Project</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Residential Interiors</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Commercial Spaces</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Space Planning</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Custom Furniture</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">3D Visualization</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Project Management</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Lighting Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Material Sourcing</span><span class="marquee-dot">·</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Residential Interiors</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Commercial Spaces</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Space Planning</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Custom Furniture</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">3D Visualization</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Project Management</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Lighting Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Material Sourcing</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="about-badge"><strong>3+</strong>Years of Craft</div>
+    <div class="about-img-main">
+      <div class="p-placeholder">
+        <div class="p-placeholder-icon">🏛️</div>
+        <div class="p-placeholder-text">Signature Project</div>
+      </div>
+    </div>
+    <div class="about-img-overlay"></div>
+  </div>
+  <div class="about-right reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="about-title">Design is not just <em>decoration</em> — it's direction.</h2>
+    <p class="about-text">Design Tactics is a boutique interior design studio based in India, founded on the belief that great spaces don't just look beautiful — they transform how you feel, work, and live every single day.</p>
+    <p class="about-text">We blend strategic thinking with aesthetic sensitivity, creating interiors that are deeply personal, endlessly livable, and unmistakably intentional. Every project is a collaboration — your vision, our craft.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Creative Founders</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label" style="color: var(--sand);">What We Do</p>
+      <h2 class="services-title">Our <em>Services</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline" style="align-self: flex-end;">Get a Quote</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">🏠</span>
+      <h3 class="service-name">Residential Design</h3>
+      <p class="service-desc">From single rooms to full homes — we create living spaces that feel like a true extension of you. Homes that hold your story.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <span class="service-icon">🏢</span>
+      <h3 class="service-name">Commercial Interiors</h3>
+      <p class="service-desc">Offices, cafes, retail, hospitality — we design commercial environments that inspire your team and impress your clients.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <span class="service-icon">📐</span>
+      <h3 class="service-name">Space Planning</h3>
+      <p class="service-desc">Strategic layouts that maximize every square foot. We turn challenging spaces into clever, functional masterpieces.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <span class="service-icon">🖥️</span>
+      <h3 class="service-name">3D Visualization</h3>
+      <p class="service-desc">See your space before it's built. Photorealistic renders and virtual walkthroughs that make decisions effortless.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <span class="service-icon">🪑</span>
+      <h3 class="service-name">Furniture & Styling</h3>
+      <p class="service-desc">Curated furniture selection, custom pieces, and meticulous styling — every element chosen with purpose and beauty.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <span class="service-icon">💡</span>
+      <h3 class="service-name">Lighting Design</h3>
+      <p class="service-desc">Light shapes how spaces feel. We design lighting schemes that set the perfect mood for every moment of your day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <p class="section-label" style="justify-content: center;">Selected Work</p>
+    <h2 class="portfolio-title">Our <em>Portfolio</em></h2>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-item">
+      <div class="p-img-1" style="height: 100%; min-height: 620px; transition: transform 0.6s ease;">
+        <div class="p-placeholder"><div class="p-placeholder-icon">🛋️</div><div class="p-placeholder-text">Living Room</div></div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text"><div class="overlay-cat">Residential</div><div class="overlay-name">Modern Luxe Living Room</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="p-img-2" style="min-height: 300px; transition: transform 0.6s ease;">
+        <div class="p-placeholder"><div class="p-placeholder-icon">🍽️</div><div class="p-placeholder-text">Dining Space</div></div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text"><div class="overlay-cat">Residential</div><div class="overlay-name">Earthy Dining Room</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="p-img-3" style="min-height: 300px; transition: transform 0.6s ease;">
+        <div class="p-placeholder"><div class="p-placeholder-icon">🛏️</div><div class="p-placeholder-text">Master Bedroom</div></div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text"><div class="overlay-cat">Residential</div><div class="overlay-name">Serene Master Suite</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="grid-column: span 2;">
+      <div class="p-img-4" style="min-height: 340px; transition: transform 0.6s ease;">
+        <div class="p-placeholder"><div class="p-placeholder-icon">☕</div><div class="p-placeholder-text">Commercial Project</div></div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text"><div class="overlay-cat">Commercial</div><div class="overlay-name">Contemporary Café Interior</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header reveal">
+    <p class="section-label" style="justify-content: center;">The Minds Behind</p>
+    <h2 class="team-title">Meet the <em>Founders</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-photo">
+        <div class="team-photo-bg photo-1"></div>
+        <div class="photo-frame">
+          <div class="photo-initial">BG</div>
+        </div>
+      </div>
+      <h3 class="team-name">Bhavya Gandhi</h3>
+      <p class="team-role">Co-founder & Creative Director</p>
+      <p class="team-bio">With an eye for refined detail and a passion for creating emotionally resonant spaces, Bhavya brings a warm, human-centric approach to every design. She believes that great interiors tell a story.</p>
+      <div class="team-social">
+        <a href="https://www.instagram.com/thedesigntactics/" target="_blank">📷</a>
+        <a href="#">✉️</a>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo">
+        <div class="team-photo-bg photo-2"></div>
+        <div class="photo-frame">
+          <div class="photo-initial">DC</div>
+        </div>
+      </div>
+      <h3 class="team-name">Dhara Chauhan</h3>
+      <p class="team-role">Co-founder & Design Strategist</p>
+      <p class="team-bio">Dhara combines strategic space planning with a bold aesthetic vision. Her ability to see both the big picture and the smallest detail ensures that every project is as functional as it is beautiful.</p>
+      <div class="team-social">
+        <a href="https://www.instagram.com/thedesigntactics/" target="_blank">📷</a>
+        <a href="#">✉️</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <p class="section-label">How We Work</p>
+      <h2 class="about-title" style="max-width: 500px;">Our Design <em>Process</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Discovery</h3>
+        <p class="step-desc">We listen first. Understanding your lifestyle, taste, needs, and aspirations before pencil meets paper.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Concept</h3>
+        <p class="step-desc">Mood boards, spatial layouts, and material palettes — we craft a vision that truly resonates with you.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Design</h3>
+        <p class="step-desc">Detailed drawings, 3D renders, and curated selections bring your space to vivid, tangible life.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Execution</h3>
+        <p class="step-desc">We manage every detail of the build and styling, so you can simply look forward to your reveal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram">
+  <p class="section-label" style="justify-content: center; color: var(--sand);">Follow Along</p>
+  <h2 class="instagram-title">We're on <em style="font-style:italic; color:var(--sand);">Instagram</em></h2>
+  <p class="instagram-handle">@thedesigntactics</p>
+  <div class="insta-grid reveal">
+    <div class="insta-cell insta-bg-1"><div class="insta-overlay">♥</div></div>
+    <div class="insta-cell insta-bg-2"><div class="insta-overlay">♥</div></div>
+    <div class="insta-cell insta-bg-3"><div class="insta-overlay">♥</div></div>
+    <div class="insta-cell insta-bg-4"><div class="insta-overlay">♥</div></div>
+    <div class="insta-cell insta-bg-5"><div class="insta-overlay">♥</div></div>
+  </div>
+  <a href="https://www.instagram.com/thedesigntactics/" target="_blank" class="insta-link">
+    📷 Follow @thedesigntactics
+  </a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="contact-title">Let's Create <em>Something</em> Beautiful</h2>
+    <p class="contact-text">Ready to transform your space? We'd love to hear about your project. Book a free consultation and let's talk about your vision.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-item-label">Instagram</span>
+        <span class="contact-item-val">@thedesigntactics</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Studio</span>
+        <span class="contact-item-val">India</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Working Hours</span>
+        <span class="contact-item-val">Mon – Sat, 10am – 7pm</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Priya">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="hello@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" type="tel" placeholder="+91 98XXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Type</label>
+        <select class="form-select">
+          <option>Residential — Full Home</option>
+          <option>Residential — Single Room</option>
+          <option>Commercial Space</option>
+          <option>Office Interior</option>
+          <option>Consultation Only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell us about your project</label>
+        <textarea class="form-textarea" placeholder="Describe your space, style preferences, and vision..."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Design <span>Tactics</span></div>
+  <div class="footer-copy">© 2024 Design Tactics. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="https://www.instagram.com/thedesigntactics/" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
